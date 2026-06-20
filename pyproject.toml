@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "alopeyk-mcp"
+version = "0.1.0"
+description = "Self-hostable MCP server for Alopeyk (الوپیک), an Iranian on-demand delivery & logistics company (On-Demand + Alonomic)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Dwin Gharibi" }]
+keywords = [
+    "mcp",
+    "alopeyk",
+    "alonomic",
+    "delivery",
+    "logistics",
+    "courier",
+    "persian",
+    "iran",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business",
+    "Topic :: Software Development :: Libraries",
+    "Natural Language :: Persian",
+]
+dependencies = [
+    "mcp>=1.2",
+    "httpx>=0.27",
+    "pydantic>=2",
+    "pydantic-settings>=2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "respx",
+    "ruff",
+    "diagrams>=0.23",
+    "cairosvg>=2.7",
+    "build",
+]
+
+[project.urls]
+Homepage = "https://alopeyk.com"
+Documentation = "https://docs.alopeyk.com"
+Repository = "https://github.com/alopeyk-mcp/alopeyk-mcp"
+
+[project.scripts]
+alopeyk-mcp = "alopeyk_mcp.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/alopeyk_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+ignore = ["B008"]

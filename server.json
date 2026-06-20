@@ -1,0 +1,205 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.alopeyk-mcp/alopeyk-mcp",
+  "description": "Self-hostable MCP server for Alopeyk (الوپیک), an Iranian on-demand delivery & logistics company (On-Demand + Alonomic). Unofficial. 34 tools (17 On-Demand + 14 Alonomic + 3 meta), 5 prompts.",
+  "version": "0.1.0",
+  "homepage": "https://github.com/alopeyk-mcp/alopeyk-mcp",
+  "documentation": "https://docs.alopeyk.com",
+  "license": "MIT",
+  "runtime": "python",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "alopeyk-mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" }
+    }
+  ],
+  "command": "python",
+  "args": ["-m", "alopeyk_mcp"],
+  "env": [
+    {
+      "name": "ALOPEYK_ENVIRONMENT",
+      "description": "Which Alopeyk environment to target: 'production' or 'sandbox' (selects default base/tracking URLs).",
+      "default": "production",
+      "required": false
+    },
+    {
+      "name": "ALOPEYK_ACCESS_TOKEN",
+      "description": "On-Demand (/api/v2/) JWT, sent as 'Authorization: Bearer <access_token>' (shorthand single-instance config).",
+      "required": false,
+      "secret": true
+    },
+    {
+      "name": "ALOPEYK_EMAIL",
+      "description": "Alonomic business account email, used with ALOPEYK_PASSWORD to log in and obtain a cached token.",
+      "required": false
+    },
+    {
+      "name": "ALOPEYK_PASSWORD",
+      "description": "Alonomic business account password, paired with ALOPEYK_EMAIL.",
+      "required": false,
+      "secret": true
+    },
+    {
+      "name": "ALOPEYK_ALONOMIC_TOKEN",
+      "description": "Pre-issued Alonomic business token (wins over email/password).",
+      "required": false,
+      "secret": true
+    },
+    {
+      "name": "ALOPEYK_ENABLE_ORDERING",
+      "description": "Allow creating/updating/cancelling/finishing real deliveries & parcels (and buying loyalty products). Default false.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "ALOPEYK_READ_ONLY",
+      "description": "Master switch: when true, forces enable_ordering off. Default false.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "ALOPEYK_ONDEMAND_BASE_URL",
+      "description": "Override the On-Demand API base URL (derived from environment when unset).",
+      "required": false
+    },
+    {
+      "name": "ALOPEYK_BUSINESS_BASE_URL",
+      "description": "Override the Alonomic business API base URL (derived from environment when unset).",
+      "required": false
+    },
+    {
+      "name": "ALOPEYK_TRACKING_URL",
+      "description": "Override the tracking web-app base URL (derived from environment when unset).",
+      "required": false
+    },
+    {
+      "name": "ALOPEYK_VERIFY_SSL",
+      "description": "Verify the TLS certificate of the API hosts. Default true.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "ALOPEYK_TIMEOUT",
+      "description": "Per-request timeout in seconds. Default 30.",
+      "default": "30",
+      "required": false
+    },
+    {
+      "name": "ALOPEYK_DEFAULT_INSTANCE",
+      "description": "Name of the instance used when a tool omits 'instance' (shorthand).",
+      "default": "default",
+      "required": false
+    },
+    {
+      "name": "ALOPEYK_LOG_LEVEL",
+      "description": "Logging level (DEBUG, INFO, WARNING, ...) (shorthand).",
+      "default": "INFO",
+      "required": false
+    },
+    {
+      "name": "ALOPEYK__DEFAULT_INSTANCE",
+      "description": "Name of the instance used when a tool omits 'instance'.",
+      "default": "default",
+      "required": false
+    },
+    {
+      "name": "ALOPEYK__INSTANCES__<NAME>__ENVIRONMENT",
+      "description": "production/sandbox for a named instance (nested multi-instance config).",
+      "required": false
+    },
+    {
+      "name": "ALOPEYK__INSTANCES__<NAME>__ACCESS_TOKEN",
+      "description": "On-Demand JWT for a named instance.",
+      "required": false,
+      "secret": true
+    },
+    {
+      "name": "ALOPEYK__INSTANCES__<NAME>__EMAIL",
+      "description": "Alonomic login email for a named instance.",
+      "required": false
+    },
+    {
+      "name": "ALOPEYK__INSTANCES__<NAME>__PASSWORD",
+      "description": "Alonomic login password for a named instance.",
+      "required": false,
+      "secret": true
+    },
+    {
+      "name": "ALOPEYK__INSTANCES__<NAME>__ALONOMIC_TOKEN",
+      "description": "Pre-issued Alonomic token for a named instance.",
+      "required": false,
+      "secret": true
+    },
+    {
+      "name": "ALOPEYK__INSTANCES__<NAME>__ENABLE_ORDERING",
+      "description": "Per-instance ordering switch (create/modify deliveries & parcels).",
+      "required": false
+    },
+    {
+      "name": "ALOPEYK__INSTANCES__<NAME>__READ_ONLY",
+      "description": "Per-instance master switch forcing ordering off.",
+      "required": false
+    },
+    {
+      "name": "ALOPEYK__INSTANCES__<NAME>__ONDEMAND_BASE_URL",
+      "description": "On-Demand base URL for a named instance.",
+      "required": false
+    },
+    {
+      "name": "ALOPEYK__INSTANCES__<NAME>__BUSINESS_BASE_URL",
+      "description": "Alonomic business base URL for a named instance.",
+      "required": false
+    },
+    {
+      "name": "ALOPEYK__LOG_LEVEL",
+      "description": "Logging level (DEBUG, INFO, WARNING, ...).",
+      "default": "INFO",
+      "required": false
+    }
+  ],
+  "tools": [
+    { "name": "alopeyk_get_address", "description": "Reverse-geocode a lat/lng to an address (On-Demand)." },
+    { "name": "alopeyk_location_suggestion", "description": "Autocomplete address suggestions for a query (On-Demand)." },
+    { "name": "alopeyk_get_price", "description": "Calculate the price for a delivery between stops (On-Demand, read-only)." },
+    { "name": "alopeyk_get_batch_price", "description": "Calculate prices for up to 15 orders at once (On-Demand, read-only)." },
+    { "name": "alopeyk_create_order", "description": "Create a REAL delivery order — gated by enable_ordering (On-Demand)." },
+    { "name": "alopeyk_get_order", "description": "Get one order with rich columns: status, courier, ETA (On-Demand)." },
+    { "name": "alopeyk_cancel_order", "description": "Cancel an order — gated by enable_ordering (On-Demand)." },
+    { "name": "alopeyk_finish_order", "description": "Finish/close an order, optionally rating — gated by enable_ordering (On-Demand)." },
+    { "name": "alopeyk_get_config", "description": "Get the On-Demand service configuration." },
+    { "name": "alopeyk_get_profile", "description": "Get the authenticated user's profile and wallet credit (On-Demand)." },
+    { "name": "alopeyk_validate_coupon", "description": "Validate a discount coupon code (On-Demand)." },
+    { "name": "alopeyk_loyalty_products", "description": "List loyalty products, or buy one (buy gated by enable_ordering) (On-Demand)." },
+    { "name": "alopeyk_tracking_url", "description": "Build the public tracking URL for an order token (local)." },
+    { "name": "alopeyk_print_invoice_url", "description": "Build the printable invoice URL for an order (local)." },
+    { "name": "alopeyk_payment_route", "description": "Build a wallet top-up payment route URL — saman|zarinpal (local)." },
+    { "name": "alopeyk_transport_types", "description": "List the available transport (vehicle) types (local/static)." },
+    { "name": "alopeyk_cities", "description": "List the cities served by Alopeyk On-Demand (local/static)." },
+    { "name": "alonomic_login", "description": "Log in to Alonomic (email/password) and cache the token (never returns it)." },
+    { "name": "alonomic_get_me", "description": "Get the Alonomic business account profile and credit." },
+    { "name": "alonomic_get_days", "description": "Get today/tomorrow working pickup days (Alonomic)." },
+    { "name": "alonomic_get_days_index", "description": "Get the next 7 days with same/next availability (Alonomic)." },
+    { "name": "alonomic_create_parcel", "description": "Create a REAL business parcel — gated by enable_ordering (Alonomic)." },
+    { "name": "alonomic_get_parcel", "description": "Get one business parcel by id (Alonomic)." },
+    { "name": "alonomic_update_parcel", "description": "Update a parcel before final send — gated by enable_ordering (Alonomic)." },
+    { "name": "alonomic_cancel_parcel", "description": "Cancel a parcel before pickup — gated by enable_ordering (Alonomic, 204)." },
+    { "name": "alonomic_calc_parcel", "description": "Estimate a parcel's price/dimensions by size/value/route (Alonomic)." },
+    { "name": "alonomic_get_parcel_sizes", "description": "List the 12 standard parcel box sizes (Alonomic)." },
+    { "name": "alonomic_get_saved_addresses", "description": "List saved pickup addresses (Alonomic)." },
+    { "name": "alonomic_add_saved_address", "description": "Save a new pickup address (Alonomic)." },
+    { "name": "alonomic_delete_saved_address", "description": "Delete a saved pickup address (Alonomic, 204)." },
+    { "name": "alonomic_parcel_statuses", "description": "List Alonomic parcel status codes and Persian labels (local/static)." },
+    { "name": "healthcheck", "description": "Check Alopeyk reachability via a lightweight On-Demand config call." },
+    { "name": "list_instances", "description": "List configured instances (environment, base URLs, which creds set, enable_ordering, read_only) — never credential values." },
+    { "name": "alopeyk_docs", "description": "Offline documentation about both Alopeyk services and these tools." }
+  ],
+  "prompts": [
+    { "name": "quote_delivery", "description": "Geocode origin/destination then quote an On-Demand delivery with alopeyk_get_price." },
+    { "name": "create_delivery_safely", "description": "Careful checklist before creating a REAL On-Demand order (enable_ordering-aware)." },
+    { "name": "track_order", "description": "Fetch an On-Demand order's status and build its public tracking URL." },
+    { "name": "alonomic_send_parcel", "description": "Send an Alonomic parcel safely: login -> days -> calc -> create." },
+    { "name": "address_book", "description": "Review Alonomic saved pickup addresses and parcel box sizes." }
+  ]
+}
