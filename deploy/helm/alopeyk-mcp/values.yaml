@@ -1,0 +1,81 @@
+replicaCount: 2
+
+image:
+  repository: ghcr.io/alopeyk-mcp/alopeyk-mcp
+  tag: ""
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+args:
+  - "--transport"
+  - "streamable-http"
+  - "--host"
+  - "0.0.0.0"
+  - "--port"
+  - "8000"
+
+containerPort: 8000
+
+env:
+  ALOPEYK__DEFAULT_INSTANCE: "default"
+  ALOPEYK__LOG_LEVEL: "INFO"
+  ALOPEYK__INSTANCES__DEFAULT__ENVIRONMENT: "production"
+  ALOPEYK__INSTANCES__DEFAULT__ENABLE_ORDERING: "false"
+  ALOPEYK__INSTANCES__DEFAULT__READ_ONLY: "false"
+  # ALOPEYK__INSTANCES__DEFAULT__ONDEMAND_BASE_URL: "https://api.alopeyk.com/api/v2/"
+  # ALOPEYK__INSTANCES__DEFAULT__BUSINESS_BASE_URL: "https://api.alopeyk.com/business-service/api/v1/"
+  # ALOPEYK__INSTANCES__DEFAULT__TRACKING_URL: "https://tracking.alopeyk.com/"
+
+secrets:
+  ALOPEYK__INSTANCES__DEFAULT__ACCESS_TOKEN: ""
+  # Alonomic login (email + password) — uncomment to use:
+  # ALOPEYK__INSTANCES__DEFAULT__EMAIL: ""
+  # ALOPEYK__INSTANCES__DEFAULT__PASSWORD: ""
+  # Or a pre-issued Alonomic token instead of email/password:
+  # ALOPEYK__INSTANCES__DEFAULT__ALONOMIC_TOKEN: ""
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  className: nginx
+  annotations: {}
+  hosts:
+    - host: alopeyk-mcp.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 75
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

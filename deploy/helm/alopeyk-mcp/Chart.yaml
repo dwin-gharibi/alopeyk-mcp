@@ -1,0 +1,17 @@
+apiVersion: v2
+name: alopeyk-mcp
+description: A Helm chart for alopeyk-mcp, the (unofficial) MCP server for Alopeyk (الوپیک) on-demand delivery & Alonomic business parcels.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - mcp
+  - alopeyk
+  - alonomic
+  - delivery
+  - logistics
+home: https://github.com/alopeyk-mcp/alopeyk-mcp
+sources:
+  - https://github.com/alopeyk-mcp/alopeyk-mcp
+maintainers:
+  - name: alopeyk-mcp Contributors

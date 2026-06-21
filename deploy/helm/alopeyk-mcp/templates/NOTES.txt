@@ -1,0 +1,36 @@
+alopeyk-mcp has been deployed.
+
+Release:   {{ .Release.Name }}
+Namespace: {{ .Release.Namespace }}
+Image:     {{ include "alopeyk-mcp.image" . }}
+
+The server runs the streamable-http transport on port {{ .Values.containerPort }}
+behind the Service "{{ include "alopeyk-mcp.fullname" . }}".
+
+1. Check the pods:
+
+   kubectl get pods -n {{ .Release.Namespace }} \
+     -l app.kubernetes.io/instance={{ .Release.Name }}
+
+2. Port-forward to reach it locally:
+
+   kubectl port-forward -n {{ .Release.Namespace }} \
+     svc/{{ include "alopeyk-mcp.fullname" . }} 8000:{{ .Values.service.port }}
+
+{{- if .Values.ingress.enabled }}
+
+3. Ingress is enabled at:
+{{- range .Values.ingress.hosts }}
+   http://{{ .host }}
+{{- end }}
+{{- end }}
+
+IMPORTANT:
+- Set your Alopeyk credentials via `secrets.*` — On-Demand
+  (--set-string secrets.ALOPEYK__INSTANCES__DEFAULT__ACCESS_TOKEN=...) and/or
+  Alonomic (--set-string secrets.ALOPEYK__INSTANCES__DEFAULT__EMAIL=... and
+  __PASSWORD=...). Never commit real secrets. `list_instances` never returns them.
+- Creating/modifying real deliveries & parcels is gated by `enable_ordering`
+  (a ConfigMap value, default "false"). Set
+  ALOPEYK__INSTANCES__<NAME>__ENABLE_ORDERING: "true" only for accounts you
+  intend to act with.
