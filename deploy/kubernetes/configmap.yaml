@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: alopeyk-mcp-config
+  namespace: alopeyk-mcp
+  labels:
+    app.kubernetes.io/name: alopeyk-mcp
+data:
+  ALOPEYK__DEFAULT_INSTANCE: "default"
+  ALOPEYK__LOG_LEVEL: "INFO"
+  ALOPEYK__INSTANCES__DEFAULT__ENVIRONMENT: "production"
+  # Override the bases only when proxying the API (defaults derive from env):
+  # ALOPEYK__INSTANCES__DEFAULT__ONDEMAND_BASE_URL: "https://api.alopeyk.com/api/v2/"
+  # ALOPEYK__INSTANCES__DEFAULT__BUSINESS_BASE_URL: "https://api.alopeyk.com/business-service/api/v1/"
+  # ALOPEYK__INSTANCES__DEFAULT__TRACKING_URL: "https://tracking.alopeyk.com/"
+  # Ordering gate is disabled by default. Set to "true" to allow create/modify.
+  ALOPEYK__INSTANCES__DEFAULT__ENABLE_ORDERING: "false"
+  # Master switch: when "true", forces enable_ordering off regardless of the above.
+  ALOPEYK__INSTANCES__DEFAULT__READ_ONLY: "false"
