@@ -1,0 +1,33 @@
+# alopeyk-mcp with named instances behind a single process:
+#   - "biz":     production On-Demand JWT + Alonomic email/password, ordering ON
+#   - "sandbox": sandbox On-Demand JWT, ordering ON (safe to test against)
+#
+# Runs the streamable-http transport so the server is reachable over the
+# network. Put the credentials in a .env file (see .env.example) or your secret
+# manager; never commit real tokens/passwords.
+#
+#   docker compose up --build
+#
+services:
+  alopeyk-mcp:
+    build: .
+    image: alopeyk-mcp:latest
+    command: ["--transport", "streamable-http", "--host", "0.0.0.0", "--port", "8000"]
+    env_file:
+      - .env
+    environment:
+      ALOPEYK__INSTANCES__BIZ__ENVIRONMENT: "production"
+      ALOPEYK__INSTANCES__BIZ__ACCESS_TOKEN: "${BIZ_ACCESS_TOKEN:-}"
+      ALOPEYK__INSTANCES__BIZ__EMAIL: "${BIZ_EMAIL:-}"
+      ALOPEYK__INSTANCES__BIZ__PASSWORD: "${BIZ_PASSWORD:-}"
+      ALOPEYK__INSTANCES__BIZ__ENABLE_ORDERING: "true"
+      ALOPEYK__INSTANCES__BIZ__READ_ONLY: "false"
+      ALOPEYK__INSTANCES__SANDBOX__ENVIRONMENT: "sandbox"
+      ALOPEYK__INSTANCES__SANDBOX__ACCESS_TOKEN: "${SANDBOX_ACCESS_TOKEN:-}"
+      ALOPEYK__INSTANCES__SANDBOX__ENABLE_ORDERING: "true"
+
+      ALOPEYK__DEFAULT_INSTANCE: "biz"
+      ALOPEYK__LOG_LEVEL: "INFO"
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
